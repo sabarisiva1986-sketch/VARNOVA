@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>VARNOVA - Smart Home Painting & Care</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background: #0b2545;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      font-family: Arial, sans-serif;
+    }
+
+    .app-frame {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      aspect-ratio: 9 / 19.5;
+      background: url("https://raw.githubusercontent.com/sabarisiva1986-sketch/VARNOVA/main/Screenshot_20261223_222809.jpg") no-repeat center top / 100% 100%;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    }
+
+    .hotspot {
+      position: absolute;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .hotspot:active {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .hs-bell { top: 6.5%; right: 2%; width: 14%; height: 6%; }
+
+    .hs-visualizer { top: 32.5%; left: 2%; width: 47%; height: 14.5%; }
+    .hs-nearby     { top: 32.5%; right: 2%; width: 47%; height: 14.5%; }
+    .hs-polishing  { top: 47.5%; left: 2%; width: 47%; height: 14.5%; }
+    .hs-colours    { top: 47.5%; right: 2%; width: 47%; height: 14.5%; }
+    .hs-measure    { top: 62.5%; left: 2%; width: 47%; height: 14.5%; }
+    .hs-structure  { top: 62.5%; right: 2%; width: 47%; height: 14.5%; }
+    .hs-gallery    { top: 77.5%; left: 2%; width: 47%; height: 10.5%; }
+    .hs-painter    { top: 77.5%; right: 2%; width: 47%; height: 10.5%; }
+
+    .hs-rate    { top: 88.5%; left: 2%; width: 31%; height: 7%; }
+    .hs-lang    { top: 88.5%; left: 34.5%; width: 31%; height: 7%; }
+    .hs-premium { top: 88.5%; right: 2%; width: 31%; height: 7%; }
+
+    .hs-nav-home     { bottom: 0; left: 0; width: 20%; height: 4.5%; }
+    .hs-nav-services { bottom: 0; left: 20%; width: 20%; height: 4.5%; }
+    .hs-nav-gallery  { bottom: 0; left: 40%; width: 20%; height: 4.5%; }
+    .hs-nav-profile  { bottom: 0; left: 60%; width: 20%; height: 4.5%; }
+    .hs-nav-more     { bottom: 0; left: 80%; width: 20%; height: 4.5%; }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 37, 69, 0.96);
+      color: #fff;
+      z-index: 999;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .modal.show { display: block; }
+    .modal h2 { font-size: 18px; color: #fbbf24; margin-bottom: 12px; }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border: 0;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: block;
+      text-align: center;
+    }
+    .btn-y { background: #f5b700; color: #0b2545; }
+    .btn-g { background: #16a34a; color: #fff; }
+    .btn-r { background: #ef4444; color: #fff; }
+    label { display: block; margin-top: 10px; font-size: 13px; color: #cbd5e1; }
+    input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 4px;
+      border-radius: 6px;
+      border: 0;
+      font-size: 15px;
+    }
+    #wallPreview {
+      display: none;
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-top: 10px;
+      border: 2px solid #f5b700;
+    }
+    #out {
+      margin-top: 12px;
+      padding: 12px;
+      background: #1e293b;
+      border-left: 4px solid #f5b700;
+      border-radius: 6px;
+      font-size: 14px;
+      line-height: 1.5;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-frame">
+    <button class="hotspot hs-bell" onclick="alert('புதிய அறிவிப்புகள் எதுவும் இல்லை')"></button>
+
+    <button class="hotspot hs-visualizer" onclick="alert('Home Colour Visualizer')"></button>
+    <button class="hotspot hs-nearby" onclick="alert('Find Nearby Painters: 1.2 km | 3 painters active')"></button>
+    <button class="hotspot hs-polishing" onclick="alert('Wood Polishing')"></button>
+    <button class="hotspot hs-colours" onclick="alert('Paint Colours (2,500+ Shades)')"></button>
+    <button class="hotspot hs-measure" onclick="openMeasure()"></button>
+    <button class="hotspot hs-structure" onclick="alert('Structure Wall Design')"></button>
+    <button class="hotspot hs-gallery" onclick="alert('Our Work Gallery - Before & After')"></button>
+    <button class="hotspot hs-painter" onclick="alert('Painter Registration')"></button>
+
+    <button class="hotspot hs-rate" onclick="alert('Rate Us - Thank you!')"></button>
+    <button class="hotspot hs-lang" onclick="alert('Multi-Language - 22 Indian Languages')"></button>
+    <button class="hotspot hs-premium" onclick="alert('Premium Membership')"></button>
+
+    <button class="hotspot hs-nav-home" onclick="closeMeasure()"></button>
+    <button class="hotspot hs-nav-services" onclick="alert('Services')"></button>
+    <button class="hotspot hs-nav-gallery" onclick="alert('Gallery')"></button>
+    <button class="hotspot hs-nav-profile" onclick="alert('Profile')"></button>
+    <button class="hotspot hs-nav-more" onclick="alert('More')"></button>
+  </div>
+
+  <div id="measureModal" class="modal">
+    <h2>📏 Smart Wall Measure</h2>
+
+    <label class="btn btn-y">
+      📷 கேமராவில் சுவரைப் படம் எடு
+      <input type="file" accept="image/*" capture="environment" style="display:none" onchange="showWallPhoto(event)" />
+    </label>
+
+    <img id="wallPreview" alt="Captured Wall" />
+
+    <label>Width (ft)</label>
+    <input id="w" type="number" placeholder="12" />
+
+    <label>Height (ft)</label>
+    <input id="h" type="number" placeholder="10" />
+
+    <label>Door/Window Deduction (sq.ft)</label>
+    <input id="d" type="number" value="0" />
+
+    <button class="btn btn-g" onclick="calcWall()">கணக்கிடு (Calculate)</button>
+    <div id="out"></div>
+    <button class="btn btn-r" onclick="closeMeasure()">மூடு (Close)</button>
+  </div>
+
+  <script>
+    function openMeasure() {
+      document.getElementById('measureModal').classList.add('show');
+    }
+    function closeMeasure() {
+      document.getElementById('measureModal').classList.remove('show');
+    }
+    function showWallPhoto(e) {
+      var file = e.target.files[0];
+      if (!file) return;
+      var img = document.getElementById('wallPreview');
+      img.src = URL.createObjectURL(file);
+      img.style.display = 'block';
+    }
+    function calcWall() {
+      var w = parseFloat(document.getElementById('w').value) || 0;
+      var h = parseFloat(document.getElementById('h').value) || 0;
+      var d = parseFloat(document.getElementById('d').value) || 0;
+      var gross = w * h;
+      var net = Math.max(0, gross - d);
+      var litres = (net / 130).toFixed(2);
+      var out = document.getElementById('out');
+      out.style.display = 'block';out.scrollIntoView({ behavior: 'smooth' });
+      
+      out.innerHTML =
+        'Total: ' + gross.toFixed(1) + ' sq.ft<br>' +
+        'Net Wall Area: ' + net.toFixed(1) + ' sq.ft<br>' +
+        'Estimated Paint (2 coats): ' + litres + ' L';
+    }
+  </script>
+</body>
+</html>
